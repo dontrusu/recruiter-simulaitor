@@ -24,25 +24,23 @@ added to it; one candidate is reviewed against it at a time.
 
 **Mismatch**:
 The one specific gap between a Candidate's experience and the Vacancy's requirements. Each
-Application has exactly one, and it is what makes a Reason precise or generic.
+starting Application has exactly one, identifiable from the facts and requirements shown.
 
 ### Review and rejection
 
 **Rejection**:
-Ending a candidate's review with a stated corporate reason. It is the only decision the player can
-reach — nobody is ever hired.
+Ending a candidate's review without an invitation. It is the only decision the player can reach —
+nobody is ever hired. In the starting loop, no Reason is chosen or stated.
 _Avoid_: Closing, declining, refusing
 
 **Reason**:
-The stated cause of a rejection. Reasons are the game's core choice, and there are only two kinds.
+The stated cause of a Rejection.
 
 **Precise reason**:
-A Reason that names the current Application's Mismatch, using the same skill or requirement. Pays
-the most Credits.
+A Reason that names the current Application's Mismatch, using the same skill or requirement.
 
 **Generic reason**:
-A corporate-sounding, unfalsifiable reason ("Not a culture fit"). Pays fewer Credits than a precise
-reason. Choosing one is never punished — it only earns less.
+A corporate-sounding, unfalsifiable reason ("Not a culture fit").
 _Avoid_: Vague reason, canned reason
 
 **Rejection count**:
