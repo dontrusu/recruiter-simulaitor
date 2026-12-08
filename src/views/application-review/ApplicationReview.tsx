@@ -2,7 +2,7 @@ import { useWorkspaceStore } from '@/core/store/workspace';
 import { CandidateCard } from './CandidateCard';
 import { ReasonChoices } from './ReasonChoices';
 import { VacancyPanel } from './VacancyPanel';
-import { Meadow } from './Meadow';
+import meadow from './meadow.png';
 import './rejection-feedback.css';
 
 export function ApplicationReview({ wallpaper = false }: { wallpaper?: boolean }) {
@@ -11,7 +11,14 @@ export function ApplicationReview({ wallpaper = false }: { wallpaper?: boolean }
   const preset = useWorkspaceStore((state) => state.preset);
   return (
     <div className="relative flex min-h-0 flex-1 items-center justify-center py-5">
-      {wallpaper && <Meadow />}
+      {wallpaper && (
+        <img
+          src={meadow}
+          alt=""
+          data-testid="meadow-wallpaper"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover [image-rendering:pixelated]"
+        />
+      )}
       <div
         className={`relative w-[560px] border-2 border-foreground bg-card shadow-[4px_4px_0_var(--foreground)] ${preset === 'start' ? '' : 'preset-review'}`}
       >

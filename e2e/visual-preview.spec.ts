@@ -7,6 +7,7 @@ test('visual previews are independent and preserve the run across camera and pre
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/?dev=1');
   const screen = page.getByRole('main', { name: 'Talent.OS Screen' });
+  const meadow = screen.getByTestId('meadow-wallpaper');
   const credits = page.getByTestId('counter-credits');
   await page.getByRole('button', { name: 'Reject', exact: true }).click();
   await expect(credits).toHaveText('1');
@@ -19,10 +20,11 @@ test('visual previews are independent and preserve the run across camera and pre
   await colors.click();
   await expect(colors).toHaveAttribute('aria-pressed', 'true');
   await expect(screen).toHaveCSS('background-color', 'rgb(241, 242, 255)');
-  await expect(screen.locator('canvas')).toHaveCount(0);
+  await expect(meadow).toHaveCount(0);
   await wallpaper.click();
   await expect(wallpaper).toHaveAttribute('aria-pressed', 'true');
-  await expect(screen.locator('canvas')).toBeVisible();
+  await expect(meadow).toBeVisible();
+  await meadow.evaluate((image: HTMLImageElement) => image.decode());
   const accessibility = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze();
@@ -32,12 +34,12 @@ test('visual previews are independent and preserve the run across camera and pre
 
   await page.getByRole('button', { name: 'Camera: Screen' }).click();
   await expect(screen).toHaveCSS('background-color', 'rgb(241, 242, 255)');
-  await expect(screen.locator('canvas')).toBeVisible();
+  await expect(meadow).toBeVisible();
   await page.getByRole('button', { name: 'Макет' }).click();
   await page.getByLabel('Composition preset').selectOption('start');
   await expect(credits).toHaveText('1');
   await wallpaper.click();
-  await expect(screen.locator('canvas')).toHaveCount(0);
+  await expect(meadow).toHaveCount(0);
   await expect(colors).toHaveAttribute('aria-pressed', 'true');
   await colors.click();
   await expect(screen).toHaveCSS('background-color', 'rgb(238, 237, 233)');
