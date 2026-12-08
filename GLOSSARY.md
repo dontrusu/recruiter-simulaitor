@@ -62,15 +62,14 @@ _Avoid_: Pool, backlog, archive, graveyard
 ### Economy
 
 **Credits**:
-The game's only currency, earned by rejecting candidates and spent on upgrades. Shown on screen as
-"EC".
+The game's only currency, earned by rejecting candidates. Spending on Upgrades is a future
+possibility; the current Shop has no purchases.
 _Avoid_: Points, gold, money, currency
 
 ### Progression
 
 **Upgrade**:
-A purchased tool that changes how the player works. Upgrades arrive in a fixed order, and each one
-answers a problem the previous one created.
+A proposed tool that changes how the player works. Purchase rules, order, and effects remain open.
 _Avoid_: Item, perk, unlock, power-up
 
 **Chain of band-aids**:
@@ -112,10 +111,10 @@ A named place on a game surface where an Upgrade can appear.
 _Avoid_: Zone, position, cell
 
 **Shop**:
-A purchase panel for Upgrade cards, separate from the Room and Monitor.
+The Screen panel showing the Upgrade catalog. Its current cards are noninteractive and have no prices.
 _Avoid_: Store, market, vendor panel
 
 **Taskbar**:
-The bar at the bottom of the Screen that holds the Start button, window buttons, tray icons, and
-the clock.
+The bar at the bottom of the Screen. Its starting state has no window buttons and shows the local
+clock; demonstration presets add buttons for their open windows.
 _Avoid_: Dock, status bar, footer
