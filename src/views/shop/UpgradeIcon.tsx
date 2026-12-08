@@ -1,4 +1,4 @@
-import { Sprite, type SpriteKind } from './PixelArt';
+import { Sprite, type SpriteKind } from '@/ui/pixel-art/PixelArt';
 
 const sprites: Record<string, SpriteKind> = {
   'Talent Pool': 'pool',

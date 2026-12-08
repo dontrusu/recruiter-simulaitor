@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useWorkspaceStore } from '@/core/store/workspace';
-import { Sprite } from '@/views/shop/PixelArt';
+import { Sprite } from '@/ui/pixel-art/PixelArt';
 import './preset-room.css';
 
 function Prop({ kind, children }: { kind: string; children: ReactNode }) {
