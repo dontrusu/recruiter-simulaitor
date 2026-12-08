@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useWorkspaceStore } from '@/core/store/workspace';
 
-export function ReasonChoices() {
+export function ApplicationDecision() {
   const reject = useWorkspaceStore((state) => state.reject);
   const [showExplanation, setShowExplanation] = useState(false);
   return (

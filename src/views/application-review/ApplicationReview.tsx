@@ -1,6 +1,6 @@
 import { useWorkspaceStore } from '@/core/store/workspace';
 import { CandidateCard } from './CandidateCard';
-import { ReasonChoices } from './ReasonChoices';
+import { ApplicationDecision } from './ApplicationDecision';
 import { VacancyPanel } from './VacancyPanel';
 import meadow from './meadow.png';
 import './rejection-feedback.css';
@@ -37,7 +37,7 @@ export function ApplicationReview({ wallpaper = false }: { wallpaper?: boolean }
             </div>
           )}
         </div>
-        <ReasonChoices />
+        <ApplicationDecision />
       </div>
     </div>
   );
