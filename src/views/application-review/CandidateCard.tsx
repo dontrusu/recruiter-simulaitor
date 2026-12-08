@@ -42,6 +42,23 @@ function CandidatePortrait({ name, index }: { name: string; index: number }) {
   );
 }
 
+function CandidateField({
+  label,
+  value,
+  className,
+}: {
+  label: string;
+  value: string | number;
+  className?: string;
+}) {
+  return (
+    <div className={className}>
+      <dt className="font-mono text-xs uppercase text-muted-foreground">{label}</dt>
+      <dd className="font-semibold">{value}</dd>
+    </div>
+  );
+}
+
 export function CandidateCard({ indexOverride }: { indexOverride?: number }) {
   const currentIndex = useWorkspaceStore((state) => state.run.applicationIndex);
   const index = indexOverride ?? currentIndex;
@@ -62,34 +79,20 @@ export function CandidateCard({ indexOverride }: { indexOverride?: number }) {
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">{application.location}</p>
           <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-base">
-            <div>
-              <dt className="font-mono text-xs uppercase text-muted-foreground">React</dt>
-              <dd className="font-semibold">{formatExperience(application.reactMonths)}</dd>
-            </div>
-            <div>
-              <dt className="font-mono text-xs uppercase text-muted-foreground">TypeScript</dt>
-              <dd className="font-semibold">{formatExperience(application.typescriptMonths)}</dd>
-            </div>
-            <div>
-              <dt className="font-mono text-xs uppercase text-muted-foreground">Testing</dt>
-              <dd className="font-semibold">{application.testing}</dd>
-            </div>
-            <div>
-              <dt className="font-mono text-xs uppercase text-muted-foreground">Accessibility</dt>
-              <dd className="font-semibold">{application.accessibility}</dd>
-            </div>
-            <div>
-              <dt className="font-mono text-xs uppercase text-muted-foreground">Teams led</dt>
-              <dd className="font-semibold">{application.teamsLed}</dd>
-            </div>
-            <div>
-              <dt className="font-mono text-xs uppercase text-muted-foreground">Last role</dt>
-              <dd className="font-semibold">{application.lastRole}</dd>
-            </div>
-            <div className="col-span-2">
-              <dt className="font-mono text-xs uppercase text-muted-foreground">Fast learner</dt>
-              <dd className="font-semibold">{application.learning}</dd>
-            </div>
+            <CandidateField label="React" value={formatExperience(application.reactMonths)} />
+            <CandidateField
+              label="TypeScript"
+              value={formatExperience(application.typescriptMonths)}
+            />
+            <CandidateField label="Testing" value={application.testing} />
+            <CandidateField label="Accessibility" value={application.accessibility} />
+            <CandidateField label="Teams led" value={application.teamsLed} />
+            <CandidateField label="Last role" value={application.lastRole} />
+            <CandidateField
+              label="Fast learner"
+              value={application.learning}
+              className="col-span-2"
+            />
           </dl>
         </div>
       </div>
