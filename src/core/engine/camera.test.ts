@@ -1,55 +1,56 @@
-import { describe, expect, it } from 'vitest';
-import { clipForCamera, scaleForCamera, stageSize, transformCSS } from './camera';
+import { expect, it } from 'vitest';
+import { cameraLayout } from './camera';
 
-describe('scaleForCamera', () => {
-  it('fits the Screen at 1920×1080 with no Shop', () => {
-    expect(scaleForCamera('Screen', 1920, 1080, false)).toBe(2.16);
-  });
-
-  it('fits the Screen at 1366×768 with no Shop', () => {
-    expect(scaleForCamera('Screen', 1366, 768, false)).toBe(1.536);
-  });
-
-  it('fits the whole Room at 1920×1080 with no Shop', () => {
-    expect(scaleForCamera('Room', 1920, 1080, false)).toBe(1.2);
-  });
-
-  it('fits the room at 1920×1080 with the shop visible', () => {
-    expect(scaleForCamera('Room', 1920, 1080, true)).toBe(1.0125);
-  });
-
-  it('fits the room at 1366×768 with the shop visible', () => {
-    expect(scaleForCamera('Room', 1366, 768, true)).toBeCloseTo(0.66625, 5);
-  });
-
-  it('fits the room at 1100×700 with the shop visible', () => {
-    expect(scaleForCamera('Room', 1100, 700, true)).toBe(0.5);
+it('keeps the minimum Screen dimensions in a small viewport', () => {
+  expect(cameraLayout('Screen', 560, 500)).toEqual({
+    screenWidth: 1120,
+    screenHeight: 1000,
+    transform: 'translate(-400px, -200px) scale(1)',
+    clip: 'inset(200px 640px 200px 400px)',
   });
 });
 
-describe('stageSize', () => {
-  it('subtracts the fixed Shop width from the stage', () => {
-    expect(stageSize(1920, 1080, true).width).toBe(1620);
-  });
-
-  it('uses the full viewport height for either camera state', () => {
-    expect(stageSize(1920, 1080, false).height).toBe(1080);
-    expect(stageSize(1920, 1080, true).height).toBe(1080);
+it('fits and centers the Screen when the viewport height limits its scale', () => {
+  expect(cameraLayout('Screen', 1500, 750)).toEqual({
+    screenWidth: 1500,
+    screenHeight: 1000,
+    transform: 'translate(-412.5px, -300px) scale(1.5)',
+    clip: 'inset(200px 450px 200px 400px)',
   });
 });
 
-describe('transformCSS', () => {
-  it('centres the Monitor using the viewport and scale', () => {
-    expect(transformCSS(1620, 1080, 1.0125)).toBe('translate(0px, 84.375px) scale(1.0125)');
+it('fits and centers the Screen when the viewport width limits its scale', () => {
+  expect(cameraLayout('Screen', 840, 1200)).toEqual({
+    screenWidth: 1120,
+    screenHeight: 1200,
+    transform: 'translate(-600px, -150px) scale(1.5)',
+    clip: 'inset(200px 640px 100px 400px)',
   });
 });
 
-describe('clipForCamera', () => {
-  it('returns the screen inset for Screen composition', () => {
-    expect(clipForCamera('Screen')).toBe('inset(200px 400px 200px 400px)');
+it('fills the viewport and clips to the Screen when both dimensions can grow', () => {
+  expect(cameraLayout('Screen', 1800, 1200)).toEqual({
+    screenWidth: 1800,
+    screenHeight: 1200,
+    transform: 'translate(-800px, -400px) scale(2)',
+    clip: 'inset(200px 300px 100px 400px)',
   });
+});
 
-  it('does not clip the room for Room composition', () => {
-    expect(clipForCamera('Room')).toBeNull();
+it('fits the whole Room in a viewport limited by width', () => {
+  expect(cameraLayout('Room', 800, 900)).toEqual({
+    screenWidth: 1600,
+    screenHeight: 1000,
+    transform: 'translate(0px, 225px) scale(0.5)',
+    clip: 'inset(0px)',
+  });
+});
+
+it('fits the whole Room in a viewport limited by height', () => {
+  expect(cameraLayout('Room', 2400, 1125)).toEqual({
+    screenWidth: 1600,
+    screenHeight: 1000,
+    transform: 'translate(200px, 0px) scale(1.25)',
+    clip: 'inset(0px)',
   });
 });
