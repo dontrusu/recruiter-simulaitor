@@ -3,15 +3,22 @@ import { useWorkspaceStore } from '@/core/store/workspace';
 
 export function ApplicationDecision() {
   const reject = useWorkspaceStore((state) => state.reject);
+  const [rejectAnimationId, setRejectAnimationId] = useState(0);
   const [showExplanation, setShowExplanation] = useState(false);
+
+  function handleReject() {
+    reject();
+    setRejectAnimationId((id) => id + 1);
+  }
+
   return (
     <section aria-label="Decision" className="border-t border-border bg-background px-4 py-3">
       <p className="ui-label mb-2">Your decision</p>
       <div className="grid grid-cols-2 gap-1">
         <button
           type="button"
-          onClick={reject}
-          className="h-11 bg-destructive px-3 text-left text-sm font-medium text-white"
+          onClick={handleReject}
+          className="reject-action relative h-11 bg-destructive px-3 text-left text-sm font-medium text-white"
         >
           Reject{' '}
           <span
@@ -20,6 +27,14 @@ export function ApplicationDecision() {
           >
             +1 Credit
           </span>
+          {rejectAnimationId > 0 && (
+            <span key={rejectAnimationId} className="reject-pulse" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+              <span />
+            </span>
+          )}
         </button>
         <div
           className="relative"

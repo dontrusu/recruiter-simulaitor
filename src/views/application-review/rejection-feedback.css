@@ -1,3 +1,86 @@
+.reject-pulse {
+  display: none;
+  position: absolute;
+  inset: 0;
+  color: var(--destructive);
+  pointer-events: none;
+}
+
+.reject-pulse > span {
+  --corner-size: 8px;
+
+  position: absolute;
+  inline-size: var(--corner-size);
+  block-size: var(--corner-size);
+  border-top: 2px solid currentColor;
+  border-left: 2px solid currentColor;
+}
+
+.reject-pulse > span:nth-child(-n + 2) {
+  top: 0;
+  --travel-y: calc(-1 * var(--corner-size));
+}
+
+.reject-pulse > span:nth-child(n + 3) {
+  bottom: 0;
+  --travel-y: var(--corner-size);
+}
+
+.reject-pulse > span:nth-child(odd) {
+  left: 0;
+  --travel-x: calc(-1 * var(--corner-size));
+}
+
+.reject-pulse > span:nth-child(even) {
+  right: 0;
+  --travel-x: var(--corner-size);
+  scale: -1 1;
+}
+
+.reject-pulse > span:nth-child(3) {
+  scale: 1 -1;
+}
+
+.reject-pulse > span:nth-child(4) {
+  scale: -1 -1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reject-action {
+    transition: transform 120ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .reject-action:active {
+    transform: translateY(2px) scale(0.97);
+  }
+
+  .reject-pulse {
+    display: block;
+  }
+
+  .reject-pulse > span {
+    animation: reject-corner 240ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+}
+
+@keyframes reject-corner {
+  from {
+    translate: 0 0;
+    opacity: 0;
+  }
+  25% {
+    translate: calc(var(--travel-x) / 2) calc(var(--travel-y) / 2);
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  to {
+    translate: var(--travel-x) var(--travel-y);
+    opacity: 0;
+  }
+}
+
 .rejection-exit {
   position: absolute;
   inset: 0;
