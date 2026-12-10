@@ -1,9 +1,15 @@
-import { upgradeNames } from '@/content/shop';
-import { UpgradeIcon } from './UpgradeIcon';
+import { shopUpgrades } from '@/content/shop';
+import { useWorkspaceStore } from '@/core/store/workspace';
+import { UpgradeCard } from './UpgradeCard';
 
 export function Shop({ colors = false }: { colors?: boolean }) {
+  const credits = useWorkspaceStore((state) => state.run.credits);
+  const visibleUpgrades = shopUpgrades.filter(
+    ({ requiredCredits }, index) => index === 0 || credits >= Math.ceil(requiredCredits / 2),
+  );
+
   return (
-    <section aria-label="Shop" className="min-w-0 w-full max-w-[600px]">
+    <section aria-label="Shop" className="w-fit min-w-0 max-w-full justify-self-center">
       <ul
         aria-label="Upgrade catalog"
         tabIndex={0}
@@ -19,13 +25,14 @@ export function Shop({ colors = false }: { colors?: boolean }) {
         }}
         className="flex gap-2 overflow-x-auto pb-1 focus-visible:outline-3 focus-visible:outline-brand"
       >
-        {upgradeNames.map((name) => (
-          <li
-            key={name}
-            className="flex min-h-12 w-[114px] shrink-0 items-center gap-2 border border-border bg-background px-2 py-1 text-xs leading-[1.2]"
-          >
-            <UpgradeIcon name={name} line={!colors} />
-            <span>{name}</span>
+        {visibleUpgrades.map(({ name, requiredCredits }) => (
+          <li key={name} className="flex w-[114px] shrink-0">
+            <UpgradeCard
+              name={name}
+              requiredCredits={requiredCredits}
+              disabled={credits < requiredCredits}
+              colors={colors}
+            />
           </li>
         ))}
       </ul>

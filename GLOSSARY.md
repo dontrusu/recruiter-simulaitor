@@ -111,7 +111,7 @@ A named place on a game surface where an Upgrade can appear.
 _Avoid_: Zone, position, cell
 
 **Shop**:
-The Screen panel showing the Upgrade catalog. Its current cards are noninteractive and have no prices.
+The Screen panel showing the Upgrade catalog and the Credits required for each Upgrade.
 _Avoid_: Store, market, vendor panel
 
 **Taskbar**:

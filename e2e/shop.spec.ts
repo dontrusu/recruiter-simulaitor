@@ -1,30 +1,47 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+import { shopUpgrades } from '../src/content/shop';
 
-test('the complete Shop can be browsed by keyboard without purchase controls', async ({ page }) => {
+const creditsForFullCatalog = Math.max(
+  ...shopUpgrades.map(({ requiredCredits }) => requiredCredits),
+);
+
+async function openCompleteShop(page: Page) {
   await page.goto('/');
-  const shop = page.getByRole('region', { name: 'Shop' });
+  await page.evaluate(
+    async ({ storeUrl, credits }) => {
+      const { useWorkspaceStore }: typeof import('../src/core/store/workspace') = await import(
+        storeUrl
+      );
+      useWorkspaceStore.setState(({ run }) => ({ run: { ...run, credits } }));
+    },
+    { storeUrl: '/src/core/store/workspace.ts', credits: creditsForFullCatalog },
+  );
+  return page.getByRole('region', { name: 'Shop' });
+}
+
+test('the complete Shop can be browsed by keyboard', async ({ page }) => {
+  const shop = await openCompleteShop(page);
   const row = shop.getByRole('list', { name: 'Upgrade catalog' });
-  await expect(row.getByRole('listitem')).toHaveCount(26);
-  await expect(shop.getByRole('button')).toHaveCount(0);
-  await expect(shop).not.toContainText(/\b\d+\s*(EC|Credits)\b/i);
+  const cards = row.getByRole('button');
+  await expect(cards).toHaveCount(shopUpgrades.length);
   await row.focus();
   await expect(row).toBeFocused();
   await page.keyboard.press('ArrowRight');
   await expect.poll(() => row.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
   await page.keyboard.press('End');
-  await expect(row.getByText('Re: Your Application')).toBeInViewport();
+  await expect(cards.last()).toBeInViewport();
 });
 
 test('Shop cards fit the handoff width without clipping their content', async ({ page }) => {
-  await page.goto('/');
-  const cards = page.getByRole('list', { name: 'Upgrade catalog' }).getByRole('listitem');
+  const shop = await openCompleteShop(page);
+  const cards = shop.getByRole('listitem');
+  await expect(cards).toHaveCount(shopUpgrades.length);
   const geometry = await cards.evaluateAll((items) =>
     items.map((item) => ({
       width: item instanceof HTMLElement ? item.offsetWidth : 0,
-      fits: item.scrollHeight <= item.clientHeight,
+      fits: item.scrollHeight <= item.clientHeight && item.scrollWidth <= item.clientWidth,
     })),
   );
-  expect(geometry).toHaveLength(26);
   expect(geometry.every(({ width, fits }) => width === 114 && fits)).toBe(true);
 });
 
