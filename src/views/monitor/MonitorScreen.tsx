@@ -3,7 +3,6 @@ import { useWorkspaceStore } from '@/core/store/workspace';
 import { ApplicationReview } from '@/views/application-review/ApplicationReview';
 import { Shop } from '@/views/shop/Shop';
 import { Taskbar } from './Taskbar';
-import { PresetWindows } from './PresetWindows';
 import './monitor-screen.css';
 import './rejection-credit.css';
 
@@ -74,7 +73,6 @@ export function MonitorScreen({
       </header>
 
       <ApplicationReview wallpaper={wallpaper} />
-      <PresetWindows />
 
       <div aria-hidden="true" className="h-[51px] shrink-0" />
       <Taskbar />

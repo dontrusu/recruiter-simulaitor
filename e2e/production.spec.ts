@@ -15,7 +15,6 @@ test('production hides the camera control by default', async ({ page }) => {
 
   await expect(page.getByRole('button', { name: /Camera:/ })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Макет' })).toHaveCount(0);
-  await expect(page.getByLabel('Composition preset')).toHaveCount(0);
 });
 
 test('production loads bundled fonts without external font requests', async ({ page }) => {
@@ -63,8 +62,6 @@ test('production cannot expose development controls through URL parameters', asy
 
   await expect(page.getByRole('button', { name: /Camera:/ })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Макет' })).toHaveCount(0);
-  await expect(page.getByLabel('Composition preset')).toHaveCount(0);
-  await expect(page.getByRole('complementary', { name: 'Calm Corner' })).toHaveCount(0);
   const screen = page.getByRole('main', { name: 'Talent.OS Screen' });
   await expect.poll(async () => (await screen.boundingBox())?.width).toBeCloseTo(1296, 0);
 });

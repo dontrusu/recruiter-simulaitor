@@ -8,7 +8,6 @@ import './rejection-feedback.css';
 export function ApplicationReview({ wallpaper = false }: { wallpaper?: boolean }) {
   const rejected = useWorkspaceStore((state) => state.run.rejected);
   const index = useWorkspaceStore((state) => state.run.applicationIndex);
-  const preset = useWorkspaceStore((state) => state.preset);
   return (
     <div className="relative flex min-h-0 flex-1 items-center justify-center py-5">
       {wallpaper && (
@@ -19,9 +18,7 @@ export function ApplicationReview({ wallpaper = false }: { wallpaper?: boolean }
           className="pointer-events-none absolute inset-0 h-full w-full object-cover [image-rendering:pixelated]"
         />
       )}
-      <div
-        className={`relative w-[560px] border-2 border-foreground bg-card shadow-[4px_4px_0_var(--foreground)] ${preset === 'start' ? '' : 'preset-review'}`}
-      >
+      <div className="relative w-[560px] border-2 border-foreground bg-card shadow-[4px_4px_0_var(--foreground)]">
         <div className="review-window-bar border-b border-border px-3 py-1 font-mono text-xs font-semibold text-foreground">
           Talent.OS / Application review
         </div>

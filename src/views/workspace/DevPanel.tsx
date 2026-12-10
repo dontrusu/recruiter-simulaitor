@@ -11,10 +11,8 @@ type DevPanelProps = {
 };
 
 export function DevPanel({ colors, wallpaper, onColorsChange, onWallpaperChange }: DevPanelProps) {
-  const cameraState = useWorkspaceStore((state) => state.devCameraState);
-  const toggleDevCameraState = useWorkspaceStore((state) => state.toggleDevCameraState);
-  const preset = useWorkspaceStore((state) => state.preset);
-  const setPreset = useWorkspaceStore((state) => state.setPreset);
+  const camera = useWorkspaceStore((state) => state.camera);
+  const setCamera = useWorkspaceStore((state) => state.setCamera);
 
   return (
     <div className="dev-panel pointer-events-none absolute inset-x-4 bottom-4 z-50 flex items-end justify-between">
@@ -22,10 +20,10 @@ export function DevPanel({ colors, wallpaper, onColorsChange, onWallpaperChange 
         type="button"
         variant="outline"
         size="xs"
-        onClick={toggleDevCameraState}
+        onClick={() => setCamera(camera === 'Screen' ? 'Room' : 'Screen')}
         className="pointer-events-auto"
       >
-        Camera: {cameraState}
+        Camera: {camera}
       </Button>
       <Popover.Root>
         <Popover.Trigger asChild>
@@ -42,21 +40,6 @@ export function DevPanel({ colors, wallpaper, onColorsChange, onWallpaperChange 
             className="z-[100] max-h-[min(80vh,480px)] w-[min(340px,calc(100vw-32px))] overflow-auto rounded border border-foreground bg-card p-4 text-foreground shadow-lg"
           >
             <p className="mb-3 font-mono text-xs uppercase tracking-wide">Design review / Макет</p>
-            <label className="mb-4 flex flex-col gap-2 text-sm">
-              Composition preset
-              <select
-                className="min-h-10 border border-foreground bg-background px-2"
-                value={preset}
-                onChange={(event) => {
-                  const value = event.target.value;
-                  if (value === 'start' || value === 'mid' || value === 'chaos') setPreset(value);
-                }}
-              >
-                <option value="start">Player</option>
-                <option value="mid">Early upgrades</option>
-                <option value="chaos">Full chaos</option>
-              </select>
-            </label>
             <div className="grid gap-2" role="group" aria-label="Візуальний перегляд">
               <Button
                 type="button"

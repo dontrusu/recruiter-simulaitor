@@ -8,7 +8,7 @@ import { Workspace } from './Workspace';
 
 beforeEach(() => {
   window.history.replaceState(null, '', '/');
-  useWorkspaceStore.setState({ devCameraState: 'Screen' });
+  useWorkspaceStore.setState({ camera: 'Screen' });
   vi.stubGlobal(
     'ResizeObserver',
     class {

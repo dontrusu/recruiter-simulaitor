@@ -1,8 +1,4 @@
-export type RunState = {
-  credits: number;
-  rejected: number;
-  applicationIndex: number;
-};
+import type { RunState } from '@/core/store/workspace';
 
 export function rejectApplication(run: RunState, applicationCount: number): RunState {
   return {
