@@ -9,19 +9,21 @@ import './rejection-credit.css';
 function Counter({
   label,
   value,
-  branded = false,
+  rejectionCount,
 }: {
   label: string;
   value: string;
-  branded?: boolean;
+  rejectionCount?: number;
 }) {
+  const branded = rejectionCount !== undefined;
+
   return (
     <div className={`flex items-baseline gap-1 ${branded ? 'flex-row-reverse' : ''}`}>
       <dt className="text-xs text-foreground">{label}</dt>
       <dd className={`relative font-sans font-bold ${branded ? 'text-[32px]' : 'text-xs'}`}>
         <span data-testid={`counter-${label.toLowerCase()}`}>{value}</span>
-        {branded && Number(value) > 0 && (
-          <span key={value} aria-hidden="true" className="rejection-credit">
+        {rejectionCount !== undefined && rejectionCount > 0 && (
+          <span key={rejectionCount} aria-hidden="true" className="rejection-credit">
             +1
           </span>
         )}
@@ -43,11 +45,16 @@ export function MonitorScreen({
 }) {
   const credits = useWorkspaceStore((state) => state.run.credits);
   const rejected = useWorkspaceStore((state) => state.run.rejected);
+  const installedUpgrades = useWorkspaceStore((state) => state.run.installedUpgrades);
+  const showColors = colors || installedUpgrades.includes('office-color-pack');
+  const showWallpaper = wallpaper || installedUpgrades.includes('desktop-wallpaper');
+  const installedCount = installedUpgrades.length;
+
   return (
     <main
       aria-label="Talent.OS Screen"
       data-screen-composition
-      data-color-mode={colors ? 'color' : 'neutral'}
+      data-color-mode={showColors ? 'color' : 'neutral'}
       className="absolute left-0 top-0 flex flex-col overflow-hidden border-2 border-foreground bg-background pt-2 font-sans text-foreground"
       style={{
         width,
@@ -62,17 +69,21 @@ export function MonitorScreen({
           <p className="mt-1 text-xs">Recruitment, as usual.</p>
           <p className="text-xs">
             <span aria-hidden="true" className="mr-1 inline-block h-2 w-2 bg-green-800" />1 open
-            role · No upgrades installed
+            role ·{' '}
+            <span aria-live="polite" aria-atomic="true">
+              {installedCount === 0 ? 'No' : installedCount}{' '}
+              {installedCount === 1 ? 'upgrade' : 'upgrades'} installed
+            </span>
           </p>
         </div>
-        <Shop colors={colors} />
+        <Shop colors={showColors} />
         <dl className="flex flex-col items-end leading-tight">
-          <Counter label="Credits" value={String(credits)} branded />
+          <Counter label="Credits" value={String(credits)} rejectionCount={rejected} />
           <Counter label="rejected" value={String(rejected)} />
         </dl>
       </header>
 
-      <ApplicationReview wallpaper={wallpaper} />
+      <ApplicationReview wallpaper={showWallpaper} />
 
       <div aria-hidden="true" className="h-[51px] shrink-0" />
       <Taskbar />

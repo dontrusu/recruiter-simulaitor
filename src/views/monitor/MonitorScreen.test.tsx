@@ -3,8 +3,14 @@ import '@testing-library/jest-dom/vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
+import { shopUpgrades } from '@/content/shop';
 import { useWorkspaceStore } from '@/core/store/workspace';
 import { MonitorScreen } from './MonitorScreen';
+
+function fundShop() {
+  const credits = Math.max(...shopUpgrades.map(({ requiredCredits }) => requiredCredits));
+  useWorkspaceStore.setState(({ run }) => ({ run: { ...run, credits, peakCredits: credits } }));
+}
 
 afterEach(() => {
   cleanup();
@@ -33,7 +39,7 @@ describe('MonitorScreen', () => {
   });
 
   it('shows the Credits and Rejection count from the active run', () => {
-    useWorkspaceStore.setState({ run: { credits: 3, rejected: 7, applicationIndex: 0 } });
+    useWorkspaceStore.setState(({ run }) => ({ run: { ...run, credits: 3, rejected: 7 } }));
     render(<MonitorScreen width={1600} height={1000} />);
 
     expect(screen.getByTestId('counter-credits')).toHaveTextContent(/^3$/);
@@ -61,5 +67,28 @@ describe('MonitorScreen', () => {
     await user.click(reject);
 
     expect(screen.getByText('+1')).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('shows the wallpaper after buying Desktop Wallpaper', async () => {
+    const user = userEvent.setup();
+    fundShop();
+    render(<MonitorScreen width={1600} height={1000} />);
+
+    expect(screen.queryByTestId('meadow-wallpaper')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /^Desktop Wallpaper\b/ }));
+
+    expect(screen.getByTestId('meadow-wallpaper')).toBeVisible();
+  });
+
+  it('enables Screen colors after buying Office Color Pack', async () => {
+    const user = userEvent.setup();
+    fundShop();
+    render(<MonitorScreen width={1600} height={1000} />);
+    const monitor = screen.getByRole('main', { name: 'Talent.OS Screen' });
+
+    expect(monitor).toHaveAttribute('data-color-mode', 'neutral');
+    await user.click(screen.getByRole('button', { name: /^Office Color Pack\b/ }));
+
+    expect(monitor).toHaveAttribute('data-color-mode', 'color');
   });
 });

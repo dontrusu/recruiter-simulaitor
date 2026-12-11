@@ -62,14 +62,13 @@ _Avoid_: Pool, backlog, archive, graveyard
 ### Economy
 
 **Credits**:
-The game's only currency, earned by rejecting candidates. Spending on Upgrades is a future
-possibility; the current Shop has no purchases.
+The game's only currency, earned by rejecting candidates and spent on Upgrades in the Shop.
 _Avoid_: Points, gold, money, currency
 
 ### Progression
 
 **Upgrade**:
-A proposed tool that changes how the player works. Purchase rules, order, and effects remain open.
+An addition to the workspace that changes its appearance or how the player works.
 _Avoid_: Item, perk, unlock, power-up
 
 **Chain of band-aids**:

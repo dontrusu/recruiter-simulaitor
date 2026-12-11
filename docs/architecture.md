@@ -100,6 +100,11 @@ Place Upgrade-specific modules in `upgrades/` when they are implemented. An Upgr
 
 Upgrade modules do not subscribe to game actions, mutate the store through their own callbacks, or import one another. Add separate modules, entry points, or generators only when a concrete need emerges.
 
+The Shop catalog currently contains Desktop Wallpaper and Office Color Pack. A purchase deducts
+Credits and installs the Upgrade in one run transition. The Shop reveals cards using the highest
+Credit balance reached in the run and checks affordability against the current balance. Installed
+Upgrades stay active for the rest of the run and their cards leave the catalog view.
+
 ## 4. Modules, Types, and Dependencies
 
 - Group code by coherent responsibility, not by a “one type or function per file” rule.
@@ -147,4 +152,7 @@ This document describes the current direction, not every future Slice, Finale, o
 
 ## Development compositions
 
-With `?dev=1` in a development build, the layout panel opens temporary demonstration states for early upgrades and full chaos. Entering preserves the player run; Reject advances only the demonstration run, and returning to Player restores the saved run. Independent color and wallpaper preview switches alter Screen presentation without purchasing Upgrades or changing the run. Camera changes preserve the active run and visual previews. Preset windows and Room objects are demonstrations, not purchased Upgrades or rules for future progression. Taskbar buttons raise open demonstration windows. Neither the panel nor camera control is available in production.
+With `?dev=1` in a development build, the panel provides independent color and wallpaper
+previews. Preview switches add visual effects without changing the Credit balance, installed
+Upgrades, or Shop availability. Camera changes preserve the run and visual previews. The panel
+and camera control are available only in development.

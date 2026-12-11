@@ -5,6 +5,10 @@ const creditsForFullCatalog = Math.max(
   ...shopUpgrades.map(({ requiredCredits }) => requiredCredits),
 );
 
+function tabToButton(browserName: string) {
+  return browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
+}
+
 async function openCompleteShop(page: Page) {
   await page.goto('/');
   await page.evaluate(
@@ -12,24 +16,24 @@ async function openCompleteShop(page: Page) {
       const { useWorkspaceStore }: typeof import('../src/core/store/workspace') = await import(
         storeUrl
       );
-      useWorkspaceStore.setState(({ run }) => ({ run: { ...run, credits } }));
+      useWorkspaceStore.setState(({ run }) => ({ run: { ...run, credits, peakCredits: credits } }));
     },
     { storeUrl: '/src/core/store/workspace.ts', credits: creditsForFullCatalog },
   );
   return page.getByRole('region', { name: 'Shop' });
 }
 
-test('the complete Shop can be browsed by keyboard', async ({ page }) => {
+test('the complete Shop can be browsed by keyboard', async ({ page, browserName }) => {
   const shop = await openCompleteShop(page);
   const row = shop.getByRole('list', { name: 'Upgrade catalog' });
   const cards = row.getByRole('button');
   await expect(cards).toHaveCount(shopUpgrades.length);
   await row.focus();
   await expect(row).toBeFocused();
-  await page.keyboard.press('ArrowRight');
-  await expect.poll(() => row.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
-  await page.keyboard.press('End');
-  await expect(cards.last()).toBeInViewport();
+  for (const card of await cards.all()) {
+    await page.keyboard.press(tabToButton(browserName));
+    await expect(card).toBeFocused();
+  }
 });
 
 test('Shop cards fit the handoff width without clipping their content', async ({ page }) => {
@@ -43,6 +47,26 @@ test('Shop cards fit the handoff width without clipping their content', async ({
     })),
   );
   expect(geometry.every(({ width, fits }) => width === 114 && fits)).toBe(true);
+});
+
+test('buying an Upgrade by keyboard removes its card and keeps focus in the Shop', async ({
+  page,
+}) => {
+  const upgrade = shopUpgrades[0];
+  const shop = await openCompleteShop(page);
+  const catalog = shop.getByRole('list', { name: 'Upgrade catalog' });
+  const card = catalog.getByRole('button').filter({
+    has: page.getByText(upgrade.name, { exact: true }),
+  });
+
+  await card.focus();
+  await page.keyboard.press('Enter');
+
+  await expect(card).toHaveCount(0);
+  await expect(catalog).toBeFocused();
+  await expect(page.getByTestId('counter-credits')).toHaveText(
+    String(creditsForFullCatalog - upgrade.requiredCredits),
+  );
 });
 
 test('the starting Taskbar shows local time and has no open windows', async ({ page }) => {

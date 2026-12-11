@@ -6,11 +6,13 @@ export function UpgradeCard({
   name,
   requiredCredits,
   disabled,
+  onPurchase,
   colors,
 }: {
   name: string;
   requiredCredits: number;
   disabled: boolean;
+  onPurchase: () => void;
   colors: boolean;
 }) {
   return (
@@ -18,6 +20,7 @@ export function UpgradeCard({
       type="button"
       variant="ghost"
       disabled={disabled}
+      onClick={onPurchase}
       className="group h-auto w-full items-stretch border-0 px-0 pb-0.5 text-left whitespace-normal transition-none hover:bg-transparent focus-visible:ring-0 active:not-aria-[haspopup]:translate-y-0 disabled:pointer-events-auto disabled:opacity-100"
     >
       <span
